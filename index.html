@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coloring Book Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple-glow: #7c3aed;
+  --pink: #ec4899;
+  --teal: #06b6d4;
+  --yellow: #fbbf24;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  min-height: 100vh;
+  color: white;
+}
+
+/* HEADER */
+.header { text-align: center; padding: 48px 24px 36px; }
+.header h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 0 40px rgba(167,139,250,0.6), 0 4px 0 rgba(0,0,0,0.4);
+}
+.header p { margin-top: 10px; color: rgba(255,255,255,0.55); font-weight: 600; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+
+/* CONFIG CARD */
+.config-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 28px;
+  padding: 36px;
+  margin-bottom: 40px;
+}
+
+.section-label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 14px;
+}
+
+/* THEME CARDS */
+.themes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.theme-card {
+  padding: 14px 12px;
+  border-radius: 16px;
+  border: 2px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.65);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  user-select: none;
+}
+.theme-card .icon { font-size: 1.7rem; display: block; margin-bottom: 6px; }
+.theme-card:hover { border-color: var(--purple-glow); background: rgba(124,58,237,0.12); color: white; }
+.theme-card.active { border-color: var(--purple-glow); background: rgba(124,58,237,0.22); color: white; box-shadow: 0 4px 20px rgba(124,58,237,0.3); }
+
+#customInput {
+  display: none;
+  width: 100%;
+  padding: 13px 18px;
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(124,58,237,0.5);
+  border-radius: 14px;
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  outline: none;
+  margin-top: 10px;
+}
+#customInput::placeholder { color: rgba(255,255,255,0.3); }
+
+/* TWO COL */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+@media(max-width:600px){ .two-col { grid-template-columns: 1fr; } .config-card { padding: 20px; } }
+
+.field label { display: block; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.55); margin-bottom: 10px; }
+.field select {
+  width: 100%;
+  padding: 13px 16px;
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  outline: none;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.field select:focus { border-color: var(--purple-glow); background: rgba(124,58,237,0.15); }
+.field select option { background: #302b63; }
+
+/* STYLE CHIPS */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.chip {
+  padding: 9px 18px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.65);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.chip:hover { border-color: var(--purple-glow); color: white; }
+.chip.active { background: var(--purple-glow); border-color: var(--purple-glow); color: white; box-shadow: 0 3px 14px rgba(124,58,237,0.4); }
+
+/* GEN BUTTON */
+.gen-btn {
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--pink), var(--purple-glow));
+  border: none;
+  border-radius: 18px;
+  color: white;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.45rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 8px 30px rgba(236,72,153,0.4);
+  position: relative; overflow: hidden;
+}
+.gen-btn::after {
+  content: '';
+  position: absolute; top:0; left:-100%;
+  width:100%; height:100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transition: left 0.45s;
+}
+.gen-btn:hover::after { left: 100%; }
+.gen-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(236,72,153,0.5); }
+.gen-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ERROR */
+.err { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.4); border-radius: 12px; padding: 14px 18px; color: #fca5a5; font-weight: 700; margin-top: 14px; display: none; }
+.err.show { display: block; }
+
+/* PROGRESS */
+.prog-wrap { margin-top: 26px; display: none; }
+.prog-wrap.show { display: block; }
+.prog-info { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.9rem; color: rgba(255,255,255,0.75); margin-bottom: 10px; }
+.prog-track { background: rgba(255,255,255,0.1); border-radius: 100px; height: 10px; overflow: hidden; }
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--purple-glow), var(--pink)); border-radius: 100px; width: 0%; transition: width 0.4s; }
+.prog-status { margin-top: 7px; font-size: 0.83rem; color: rgba(255,255,255,0.45); min-height: 16px; }
+
+/* BOOK SECTION */
+.book-section { display: none; margin-top: 48px; }
+.book-section.show { display: block; }
+.book-hdr { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; flex-wrap: wrap; gap: 16px; }
+.book-hdr h2 { font-family: 'Fredoka One', cursive; font-size: 1.9rem; text-shadow: 0 0 30px rgba(167,139,250,0.5); }
+.book-hdr p { color: rgba(255,255,255,0.45); font-weight: 600; font-size: 0.88rem; margin-top: 4px; }
+.hdr-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.btn { padding: 11px 20px; border-radius: 12px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.85rem; cursor: pointer; border: none; transition: all 0.2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-ghost { background: transparent; border: 2px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.75); }
+.btn-ghost:hover { border-color: white; color: white; }
+.btn-teal { background: var(--teal); color: white; box-shadow: 0 4px 16px rgba(6,182,212,0.3); }
+.btn-purple { background: var(--purple-glow); color: white; box-shadow: 0 4px 16px rgba(124,58,237,0.3); }
+
+/* PAGES GRID */
+.pages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+
+.page-card {
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+.page-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); border-color: rgba(124,58,237,0.5); }
+
+.art-wrap {
+  aspect-ratio: 8.5/11;
+  background: white;
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.art-wrap svg { width: 100%; height: 100%; display: block; }
+
+.page-badge {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  background: linear-gradient(135deg, var(--yellow), #f97316);
+  color: white;
+  font-family: 'Fredoka One', cursive;
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+.page-footer {
+  padding: 11px 13px;
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.page-name { font-size: 0.78rem; font-weight: 700; color: rgba(255,255,255,0.7); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.pbtns { display: flex; gap: 5px; }
+.ibtn { width: 30px; height: 30px; border-radius: 8px; border: none; cursor: pointer; font-size: 0.82rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.ibtn.dl { background: rgba(255,255,255,0.1); color: white; }
+.ibtn.dl:hover { background: var(--teal); }
+.ibtn.cv { background: rgba(124,58,237,0.2); color: white; }
+.ibtn.cv:hover { background: var(--purple-glow); }
+
+.loading-art {
+  width: 100%; aspect-ratio: 8.5/11;
+  background: #f7f7f7;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  color: #bbb; font-weight: 700; font-size: 0.8rem; text-align: center; padding: 16px;
+}
+.spinner { width: 40px; height: 40px; border-radius: 50%; border: 4px solid #e5e7eb; border-top-color: var(--purple-glow); animation: spin 0.85s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* MODAL */
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(8px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-bg.show { display: flex; }
+.modal-box { background: #1e1b3a; border: 1px solid rgba(255,255,255,0.15); border-radius: 26px; padding: 26px; max-width: 500px; width: 100%; max-height: 92vh; overflow: auto; position: relative; }
+.modal-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; background: rgba(255,255,255,0.1); border: none; border-radius: 50%; color: white; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.modal-box h3 { font-family: 'Fredoka One', cursive; font-size: 1.2rem; margin-bottom: 14px; padding-right: 36px; }
+.modal-art { background: white; border-radius: 14px; overflow: hidden; aspect-ratio: 8.5/11; display: flex; align-items: center; justify-content: center; }
+.modal-art svg { width: 100%; height: 100%; }
+.modal-acts { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+
+/* TOAST */
+.toast { position: fixed; bottom: 22px; right: 22px; background: rgba(15,12,41,0.95); border: 1px solid rgba(124,58,237,0.5); color: white; padding: 13px 20px; border-radius: 13px; font-weight: 700; font-size: 0.88rem; z-index: 9999; transform: translateY(80px); opacity: 0; transition: all 0.3s; max-width: 300px; }
+.toast.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>✏️ Coloring Book Creator</h1>
+  <p>AI-powered • Professional quality • Ready for print &amp; Canva</p>
+</div>
+
+<div class="container">
+  <div class="config-card">
+
+    <!-- THEMES -->
+    <span class="section-label">📚 Choose Theme</span>
+    <div class="themes-grid" id="themeGrid">
+      <div class="theme-card active" data-theme="butterflies, flowers, cute animals, and spring nature">
+        <span class="icon">🦋</span>Spring Nature
+      </div>
+      <div class="theme-card" data-theme="ocean animals, sea creatures, mermaids, coral reef, and underwater adventures">
+        <span class="icon">🐠</span>Ocean World
+      </div>
+      <div class="theme-card" data-theme="cute dinosaurs, prehistoric plants, volcanoes, and jungle adventures">
+        <span class="icon">🦕</span>Dinosaurs
+      </div>
+      <div class="theme-card" data-theme="space, planets, rockets, cute astronauts, aliens, and stars">
+        <span class="icon">🚀</span>Outer Space
+      </div>
+      <div class="theme-card" data-theme="fairy tale, castles, dragons, fairies, unicorns, and enchanted forest">
+        <span class="icon">🏰</span>Fairy Tale
+      </div>
+      <div class="theme-card" data-theme="cute farm animals, barn, countryside, vegetables, and farm life">
+        <span class="icon">🐄</span>Farm Life
+      </div>
+      <div class="theme-card" data-theme="jungle animals, safari, lions, elephants, giraffes, and tropical plants">
+        <span class="icon">🦁</span>Safari
+      </div>
+      <div class="theme-card" data-theme="christmas, winter holidays, santa claus, snowflakes, reindeer, and gifts">
+        <span class="icon">🎄</span>Christmas
+      </div>
+      <div class="theme-card" data-theme="halloween, pumpkins, friendly ghosts, witches, bats, and spooky fun">
+        <span class="icon">🎃</span>Halloween
+      </div>
+      <div class="theme-card" data-theme="food, cute fruits and vegetables, cooking, baking, and kitchen fun">
+        <span class="icon">🍓</span>Food & Fruits
+      </div>
+      <div class="theme-card" data-theme="vehicles, cars, trains, planes, rockets, boats, and transportation">
+        <span class="icon">🚗</span>Vehicles
+      </div>
+      <div class="theme-card custom-card" data-theme="custom">
+        <span class="icon">✏️</span>Custom…
+      </div>
+    </div>
+    <input id="customInput" type="text" placeholder="Type your custom theme here…" />
+
+    <!-- PAGE COUNT + AGE -->
+    <div class="two-col">
+      <div class="field">
+        <label>📄 Number of Pages</label>
+        <select id="pageCount">
+          <option value="6">6 pages</option>
+          <option value="10">10 pages</option>
+          <option value="15">15 pages</option>
+          <option value="20">20 pages</option>
+          <option value="30" selected>30 pages</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>👶 Age Group</label>
+        <select id="ageGroup">
+          <option value="toddlers ages 2-4, very large simple shapes, minimal details">Toddler (2–4)</option>
+          <option value="children ages 4-8, preschool to early school age" selected>Kids (4–8)</option>
+          <option value="older children ages 8-12, school age, more intricate details">Older Kids (8–12)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- STYLE -->
+    <span class="section-label">🎨 Illustration Style</span>
+    <div class="chips" id="styleChips">
+      <button class="chip active" data-val="cute kawaii cartoon style with chibi proportions, oversized round heads, big sparkling eyes, chubby cheeks, tiny noses, and big warm smiles">🐱 Kawaii Cute</button>
+      <button class="chip" data-val="classic western cartoon style with bold thick outlines, friendly expressive faces, and clean shapes">✏️ Classic Cartoon</button>
+      <button class="chip" data-val="charming whimsical storybook illustration style, magical and enchanting, soft rounded forms">📖 Storybook</button>
+      <button class="chip" data-val="clean minimalist coloring book style, simple clear outlines, easy to color large areas">⬜ Simple & Clean</button>
+      <button class="chip" data-val="detailed intricate coloring book style with fine patterns, textures, and lots of small elements to color">🌸 Detailed</button>
+    </div>
+
+    <button class="gen-btn" id="genBtn" onclick="startGen()">
+      🎨 Generate My Coloring Book
+    </button>
+
+    <div class="err" id="errBox"></div>
+
+    <div class="prog-wrap" id="progWrap">
+      <div class="prog-info">
+        <span id="progLabel">Generating…</span>
+        <span id="progCount">0 / 0</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="prog-status" id="progStatus"></div>
+    </div>
+  </div>
+
+  <!-- BOOK OUTPUT -->
+  <div class="book-section" id="bookSection">
+    <div class="book-hdr">
+      <div>
+        <h2 id="bookTitle">Your Coloring Book</h2>
+        <p id="bookSub"></p>
+      </div>
+      <div class="hdr-btns">
+        <button class="btn btn-ghost" onclick="window.print()">🖨️ Print All</button>
+        <button class="btn btn-teal" onclick="downloadAll()">⬇️ Download All SVGs</button>
+        <button class="btn btn-purple" onclick="exportAll()">🎨 Export to Canva</button>
+      </div>
+    </div>
+    <div class="pages-grid" id="pagesGrid"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg" onclick="closeMod(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeMod()">✕</button>
+    <h3 id="modTitle"></h3>
+    <div class="modal-art" id="modArt"></div>
+    <div class="modal-acts">
+      <button class="btn btn-teal" onclick="dlCurrent()">⬇️ Download SVG</button>
+      <button class="btn btn-purple" onclick="canvaCurrent()">🎨 Open in Canva</button>
+      <button class="btn btn-ghost" onclick="closeMod()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── State ───────────────────────────────────────────────
+let theme = 'butterflies, flowers, cute animals, and spring nature';
+let style = 'cute kawaii cartoon style with chibi proportions, oversized round heads, big sparkling eyes, chubby cheeks, tiny noses, and big warm smiles';
+let pages = [];
+let modalPage = null;
+
+// ── Theme selector ──────────────────────────────────────
+document.querySelectorAll('.theme-card:not(.custom-card)').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.theme-card').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    theme = c.dataset.theme;
+    document.getElementById('customInput').style.display = 'none';
+  });
+});
+
+document.querySelector('.custom-card').addEventListener('click', () => {
+  document.querySelectorAll('.theme-card').forEach(x => x.classList.remove('active'));
+  document.querySelector('.custom-card').classList.add('active');
+  const inp = document.getElementById('customInput');
+  inp.style.display = 'block';
+  inp.focus();
+  inp.addEventListener('input', () => { theme = inp.value.trim(); });
+});
+
+// ── Style chips ─────────────────────────────────────────
+document.querySelectorAll('#styleChips .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('#styleChips .chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    style = c.dataset.val;
+  });
+});
+
+// ── Utils ────────────────────────────────────────────────
+const toast = (msg, ms = 3500) => {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), ms);
+};
+
+const setErr = msg => {
+  const el = document.getElementById('errBox');
+  el.textContent = msg;
+  el.classList.toggle('show', !!msg);
+};
+
+const setProgress = (cur, total, label, status) => {
+  document.getElementById('progCount').textContent = `${cur} / ${total}`;
+  document.getElementById('progFill').style.width = `${Math.round((cur / total) * 100)}%`;
+  if (label !== undefined) document.getElementById('progLabel').textContent = label;
+  if (status !== undefined) document.getElementById('progStatus').textContent = status;
+};
+
+// ── API ──────────────────────────────────────────────────
+async function api(body) {
+  const r = await fetch('/api/generate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error?.message || d.error || 'API error');
+  return d;
+}
+
+const txt = d => d.content.find(b => b.type === 'text')?.text || '';
+
+// ── Get scene ideas ──────────────────────────────────────
+async function getScenes(count) {
+  const age = document.getElementById('ageGroup').value;
+  const d = await api({
+    model: 'claude-sonnet-4-20250514',
+    max_tokens: 1000,
+    messages: [{
+      role: 'user',
+      content: `Create ${count} unique coloring book scene ideas.
+Theme: ${theme}
+Age: ${age}
+
+Rules:
+- Each = a short vivid scene description (5–12 words)
+- All different — vary characters and settings
+- Charming, appropriate for kids
+- Return ONLY a valid JSON array of strings. No markdown, no extra text.`
+    }]
+  });
+  try {
+    return JSON.parse(txt(d).replace(/```json|```/g, '').trim());
+  } catch {
+    return Array.from({length: count}, (_, i) => `${theme.split(',')[0].trim()} scene ${i + 1}`);
+  }
+}
+
+// ── Draw one SVG page ─────────────────────────────────────
+async function drawPage(scene, pageNum, total) {
+  const age = document.getElementById('ageGroup').value;
+  const d = await api({
+    model: 'claude-sonnet-4-20250514',
+    max_tokens: 5000,
+    messages: [{
+      role: 'user',
+      content: `You are an expert children's coloring book illustrator. Draw a professional coloring book page as SVG.
+
+Scene: "${scene}"
+Drawing style: ${style}
+Age group: ${age}
+Page: ${pageNum} of ${total}
+
+══════ MANDATORY SVG RULES ══════
+
+CANVAS:
+- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842">
+- First element: <rect width="595" height="842" fill="white"/>
+
+COLORING BOOK RULES (critical):
+- Every single shape MUST have fill="white" — NO exceptions, no colored fills
+- Every visible shape MUST have stroke="#1a1a1a" 
+- Main character outlines: stroke-width="3.5"
+- Interior details: stroke-width="2"
+- Fine details: stroke-width="1.2"
+- Use stroke-linecap="round" stroke-linejoin="round" on paths
+
+CHARACTER DRAWING:
+- Draw ONE main character LARGE, centered, filling 55–70% of page height
+- The character must be drawn with MANY individual SVG paths and shapes for detail
+- Face: two large circular eyes (with iris circles inside), small dot or circle nose, wide curved smile
+- Body parts: separate paths for head, body, limbs, ears/tail, clothing details
+- Add fur texture lines, hair strands, clothing folds as thin stroke lines
+- Surround the character with a simple background scene (ground line, sky, 2–3 plants/objects)
+
+DECORATIVE ELEMENTS:
+- Add small stars (5-pointed star shapes or ✦ using paths) scattered in open areas
+- Add small hearts, dots, or flowers as tiny decorative elements
+- Add a simple ground line or grass tufts at the bottom
+- Add 1–2 clouds in the upper area
+
+PAGE LABEL:
+- At bottom: <text x="297" y="825" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-size="14" fill="#444" stroke="none" font-weight="bold">${scene}</text>
+
+QUALITY BAR:
+- The result must look like a REAL professional coloring book page from a published kids book
+- Rich with details to discover and color — not just a simple outline
+- Think: the cute animals in the reference image with detailed fur, accessories, backgrounds
+
+Respond with ONLY the complete SVG. Start with <svg and end with </svg>. Nothing else.`
+    }]
+  });
+  const match = txt(d).match(/<svg[\s\S]*?<\/svg>/i);
+  if (!match) throw new Error('No SVG in response');
+  return match[0];
+}
+
+// ── Main generation ───────────────────────────────────────
+async function startGen() {
+  const t = theme || document.getElementById('customInput').value.trim();
+  if (!t) { setErr('Please select or enter a theme!'); return; }
+  setErr('');
+
+  const count = parseInt(document.getElementById('pageCount').value);
+  pages = [];
+
+  const btn = document.getElementById('genBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Generating your book…';
+
+  document.getElementById('progWrap').classList.add('show');
+  document.getElementById('bookSection').classList.remove('show');
+  document.getElementById('pagesGrid').innerHTML = '';
+  setProgress(0, count, 'Planning scenes…', '');
+
+  // Set title
+  const themeEl = document.querySelector('.theme-card.active');
+  const icon = themeEl?.querySelector('.icon')?.textContent || '📚';
+  const name = themeEl?.textContent?.replace(icon, '').trim() || t.split(',')[0];
+  document.getElementById('bookTitle').textContent = `${icon} ${name} Coloring Book`;
+  document.getElementById('bookSub').textContent = `${count} pages • ${document.getElementById('ageGroup').options[document.getElementById('ageGroup').selectedIndex].text}`;
+
+  try {
+    const scenes = await getScenes(count);
+    setProgress(0, count, 'Drawing pages…', `✓ ${scenes.length} scenes ready`);
+
+    const grid = document.getElementById('pagesGrid');
+    document.getElementById('bookSection').classList.add('show');
+
+    // Placeholders
+    for (let i = 0; i < count; i++) {
+      const c = document.createElement('div');
+      c.className = 'page-card';
+      c.id = `c${i}`;
+      c.innerHTML = `
+        <div class="art-wrap">
+          <div class="page-badge">Page ${i + 1}</div>
+          <div class="loading-art"><div class="spinner"></div><span style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${scenes[i] || ''}</span></div>
+        </div>
+        <div class="page-footer"><span class="page-name">${scenes[i] || `Page ${i+1}`}</span></div>`;
+      grid.appendChild(c);
+    }
+
+    // Generate sequentially
+    for (let i = 0; i < count; i++) {
+      const scene = scenes[i] || `${t.split(',')[0].trim()} scene ${i+1}`;
+      setProgress(i, count, `Drawing page ${i+1} of ${count}…`, `✏️  "${scene}"`);
+
+      try {
+        const svg = await drawPage(scene, i + 1, count);
+        pages[i] = { svg, title: scene, num: i + 1 };
+
+        document.getElementById(`c${i}`).innerHTML = `
+          <div class="art-wrap" onclick="openMod(${i})">
+            <div class="page-badge">Page ${i + 1}</div>
+            ${svg}
+          </div>
+          <div class="page-footer">
+            <span class="page-name">${scene}</span>
+            <div class="pbtns">
+              <button class="ibtn dl" title="Download" onclick="event.stopPropagation();dlPage(${i})">⬇️</button>
+              <button class="ibtn cv" title="Canva" onclick="event.stopPropagation();toCanva(${i})">🎨</button>
+            </div>
+          </div>`;
+      } catch (err) {
+        document.getElementById(`c${i}`).innerHTML = `
+          <div class="art-wrap" style="background:#fff5f5">
+            <div class="loading-art" style="color:#ef4444"><div style="font-size:1.8rem">⚠️</div><span>${err.message.slice(0,60)}</span></div>
+          </div>
+          <div class="page-footer"><span class="page-name">Page ${i+1} — failed</span></div>`;
+      }
+
+      setProgress(i+1, count,
+        i+1===count ? '✅ All done!' : `Drawing page ${i+2} of ${count}…`,
+        i+1===count ? `${pages.filter(Boolean).length} pages generated!` : `Page ${i+1} complete ✓`
+      );
+    }
+  } catch (err) {
+    setErr('Error: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🎨 Generate My Coloring Book';
+  }
+}
+
+// ── Modal ────────────────────────────────────────────────
+function openMod(i) {
+  const p = pages[i]; if (!p) return;
+  modalPage = p;
+  document.getElementById('modTitle').textContent = `Page ${p.num}: ${p.title}`;
+  document.getElementById('modArt').innerHTML = p.svg;
+  document.getElementById('modalBg').classList.add('show');
+}
+function closeMod(e) {
+  if (!e || e.target === document.getElementById('modalBg'))
+    document.getElementById('modalBg').classList.remove('show');
+}
+
+// ── Download ─────────────────────────────────────────────
+function dlPage(i) {
+  const p = pages[i]; if (!p) return;
+  const blob = new Blob([p.svg], {type:'image/svg+xml'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `page-${p.num}-${p.title.replace(/[^a-z0-9]/gi,'-').toLowerCase().slice(0,35)}.svg`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function dlCurrent() { if (modalPage) dlPage(modalPage.num - 1); }
+function downloadAll() {
+  const ps = pages.filter(Boolean);
+  if (!ps.length) { toast('No pages yet!'); return; }
+  toast(`Downloading ${ps.length} SVG files…`);
+  ps.forEach((p, i) => setTimeout(() => dlPage(pages.indexOf(p)), i * 350));
+}
+
+// ── Canva export ─────────────────────────────────────────
+function toCanva(i) {
+  dlPage(i);
+  setTimeout(() => {
+    window.open('https://www.canva.com/upload/', '_blank');
+    toast('SVG downloaded! Drag it into the Canva tab that opened 🎨');
+  }, 600);
+}
+function canvaCurrent() { if (modalPage) toCanva(modalPage.num - 1); }
+function exportAll() {
+  const ps = pages.filter(Boolean);
+  if (!ps.length) { toast('No pages yet!'); return; }
+  toast(`Downloading ${ps.length} SVGs for Canva…`, 5000);
+  ps.forEach((p, i) => setTimeout(() => dlPage(pages.indexOf(p)), i * 380));
+  setTimeout(() => {
+    window.open('https://www.canva.com/upload/', '_blank');
+    toast('All downloaded! Upload them in the Canva tab 🎨');
+  }, ps.length * 380 + 600);
+}
+</script>
+</body>
+</html>

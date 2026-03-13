@@ -1,0 +1,146 @@
+==========================================
+IMAGE GENERATION GUIDE
+For Professional Children's Coloring Book Illustrations
+==========================================
+
+CRITICAL STYLE SPECIFICATIONS:
+
+Color/Style:
+- Output: Pure BLACK and WHITE line art ONLY
+- No colors, no shading, no grayscale
+- No color variations - strict black and white
+- Exception: The lines themselves should be solid black on white background
+
+Line Quality:
+- Outline thickness: THICK and BOLD
+- All outlines must be clearly visible and easy to trace
+- No thin, delicate lines that could be hard for kids to see
+- Consistent line weight throughout
+
+Composition:
+- Subject should be CENTERED on the page
+- Adequate white space around all edges
+- One main focal point per page (clearly defined)
+- Minimal background elements (keep it simple)
+- Page should NOT feel cluttered
+
+Content Details:
+- All creatures have FRIENDLY faces (smiling, happy expression)
+- Simple, rounded shapes (avoid sharp angles)
+- Large forms for easy coloring
+- Minimal internal detail/texture
+- Clear, distinct areas ready for coloring
+
+What to AVOID:
+✗ Photorealistic or detailed texturing
+✗ Gray shading or gradients
+✗ Very thin or dainty line work
+✗ Complex backgrounds
+✗ Small details that kids can't easily color
+✗ Sad or scary expressions
+✗ Overly intricate patterns
+
+==========================================
+USING THE PROMPTS WITH AI IMAGE GENERATORS:
+
+General Format to Add to Each Prompt:
+"[Original prompt from list] Style: simple black and white line art for children's coloring book, thick bold outlines, no shading, no colors, easy for kids 4-8 years old to color."
+
+Example Enhanced Prompt:
+"A cute, friendly cartoon butterfly with simple patterned wings landing on a large sunflower. The butterfly has a smiling face with antennae. Add a thick stem and leaves. Style: simple black and white line art for children's coloring book, thick bold outlines, no shading, no colors, easy for kids 4-8 years old to color."
+
+==========================================
+RECOMMENDED IMAGE GENERATION SETTINGS:
+
+Resolution:
+- Minimum: 1000x1000 pixels
+- Recommended: 1200x1200 or 1500x1500 pixels
+- This ensures quality for printing
+
+Format:
+- PNG (with transparent background) or
+- High-quality JPG
+
+Color Mode:
+- Grayscale or Black & White setting if available
+- If not available, request "absolutely no colors" in the prompt
+
+Processing Notes:
+- If AI colorizes: You may need to convert to true black and white using image editing software
+- If AI adds shading: Request "line art only, no shading" more explicitly
+- If output has thin lines: Request "thick, bold outlines" and regenerate
+
+==========================================
+BATCH GENERATION RECOMMENDATION:
+
+Generate in groups by category:
+1. Pages 1-5 (Butterflies) - 1-2 generations
+2. Pages 6-10 (Flowers) - 1-2 generations
+3. Pages 11-18 (Cute Animals) - 2-3 generations
+4. Pages 19-25 (Nature Scenes) - 2-3 generations
+5. Pages 26-30 (Themed Scenes) - 1-2 generations
+
+This helps maintain consistency in style across related pages.
+
+==========================================
+POST-GENERATION EDITING (If Needed):
+
+If illustrations need adjustment:
+- Increase contrast/make lines bolder using image editing software
+- Remove any gray areas - make pure black and white
+- Adjust line thickness for consistency
+- Crop to remove extra white space while maintaining composition
+- Save as high-resolution image ready for printing
+
+==========================================
+PRINTING RECOMMENDATIONS:
+
+Paper:
+- Bright white cardstock (8.5" x 11")
+- Minimum 80 lb weight for durability
+
+Quality:
+- Print at 100% - no scaling
+- Use "Best Quality" or "High Quality" settings
+- Check that all lines are clearly visible
+
+Assembly:
+- Bind pages if creating actual book
+- Or create PDF for digital distribution
+
+==========================================
+QUALITY CHECKLIST FOR EACH PAGE:
+
+Before using each generated image, verify:
+□ Black and white only (no colors)
+□ Thick, bold outlines (not thin)
+□ No shading or grayscale
+□ Main subject is centered
+□ Adequate white space around edges
+□ Friendly/happy expression on any creatures
+□ Appropriate difficulty for ages 4-8
+□ All areas ready for coloring
+□ Clear, distinct coloring regions
+□ No unintended small details
+
+==========================================
+TROUBLESHOOTING:
+
+Problem: Lines are too thin
+Solution: Regenerate with "thick bold outlines" emphasized, or increase contrast in image editor
+
+Problem: Image is too detailed/cluttered
+Solution: Request "simple style, minimal detail" and regenerate
+
+Problem: Colors are present
+Solution: Convert image to pure black and white, or request "line art only, no colors"
+
+Problem: Shading is visible
+Solution: Request "line art only, no shading" explicitly, adjust contrast to pure black/white
+
+Problem: Subject isn't centered
+Solution: Crop and reposition image, or regenerate with "centered composition" specified
+
+==========================================
+END OF GUIDE
+=========================================="

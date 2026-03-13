@@ -1,0 +1,143 @@
+==========================================
+QUICK REFERENCE CHECKLIST
+Print This & Keep Handy While Generating Images
+==========================================
+
+BEFORE YOU START:
+✓ Have the 30 prompts ready (Coloring_Book_Page_Prompts.txt)
+✓ Know your target AI image generator (DALL-E, Midjourney, etc.)
+✓ Decide on resolution (recommend 1200x1200 minimum)
+✓ Have image editor ready for any post-processing needed
+
+==========================================
+THE 3-SECOND STYLE CHECK:
+
+For EVERY image you generate, verify:
+
+1. BLACK & WHITE ONLY?      [ ] YES [ ] NO
+   (No colors, no gray, pure black lines on white)
+
+2. THICK BOLD LINES?        [ ] YES [ ] NO
+   (Lines are clearly visible, not thin or delicate)
+
+3. NO SHADING?              [ ] YES [ ] NO
+   (Pure line art, zero gradients or gray areas)
+
+4. CENTERED & SIMPLE?       [ ] YES [ ] NO
+   (Main subject centered, minimal clutter)
+
+5. KID-FRIENDLY?            [ ] YES [ ] NO
+   (Happy faces, easy to color, appropriate for 4-8 year olds)
+
+IF ALL 5 ARE YES → Ready to use! ✓
+IF ANY IS NO → Need to adjust or regenerate
+
+==========================================
+QUICK PROMPT FORMULA:
+
+Copy the original prompt, then add:
+
+"Style: simple black and white line art for a children's coloring book.
+Thick bold black outlines, absolutely no shading or colors,
+easy for kids ages 4-8 to color."
+
+==========================================
+GENERATION PROGRESS TRACKER:
+
+Category                  Pages    Status     # Done
+─────────────────────────────────────────────────────
+Butterflies              1-5       ☐         ___/5
+Flowers                  6-10      ☐         ___/5
+Cute Animals             11-18     ☐         ___/8
+Nature Scenes            19-25     ☐         ___/7
+Themed Scenes            26-30     ☐         ___/5
+─────────────────────────────────────────────────────
+TOTAL                    1-30      ☐         ___/30
+
+==========================================
+IF IMAGE FAILS QUALITY CHECK:
+
+Problem                  Quick Fix
+────────────────────────────────────────────────────
+Lines too thin           → Add "thick and bold" to prompt
+Too detailed/cluttered   → Add "simple and minimal" to prompt
+Has colors/gray          → Convert to B&W in image editor
+No clear white space     → Crop manually or regenerate
+Shading visible          → Adjust contrast to pure B&W
+Subject off-center       → Crop to recenter
+Expression not friendly  → Regenerate with "happy face"
+Too complex for age 4-8  → Simplify or choose different prompt
+
+==========================================
+FILE NAMING CONVENTION:
+
+Organize your generated images as:
+Page_01_Butterfly_on_Flower.png
+Page_02_Butterfly_Garden.png
+Page_03_Butterfly_with_Stripes.png
+... etc
+
+This makes it easy to track and organize 30 pages.
+
+==========================================
+ESSENTIAL PROMPT ADDITIONS:
+
+Always include at least ONE of these:
+☐ "Simple black and white line art"
+☐ "No colors, line art only"
+☐ "Coloring book style"
+☐ "Thick bold outlines"
+
+This helps the AI understand your intent.
+
+==========================================
+BEFORE YOU USE ANY IMAGE:
+
+1. Check the 5-point style checklist above    ✓
+2. Verify it matches the original prompt      ✓
+3. Confirm it's appropriate for 4-8 year olds ✓
+4. Save with proper filename                  ✓
+5. Back it up!                                ✓
+
+==========================================
+POST-GENERATION WORKFLOW:
+
+1. Generate image using prompt + style guide
+2. Check against 5-point checklist
+3. If fails: Adjust and regenerate
+4. If passes: Save with proper name
+5. Collect all 30 pages
+6. Arrange in order
+7. Batch convert if needed (B&W adjustment)
+8. Prepare for printing or digital use
+
+==========================================
+FINAL QUALITY STANDARDS:
+
+Before publishing your coloring book:
+
+Page Consistency:
+✓ All pages are pure black and white
+✓ Line thickness is consistent across pages
+✓ All pages are centered with white space
+✓ All pages are easy for young children
+
+Print Readiness:
+✓ All images are high resolution (1200px minimum)
+✓ All lines are crisp and clear
+✓ No gray areas or shading
+✓ Ready for printing on standard paper
+
+==========================================
+GOOD LUCK!
+
+You now have everything you need:
+• 30 detailed page prompts
+• Image generation guidelines
+• Style specifications
+• Quality checklist
+• Troubleshooting tips
+
+Happy coloring book creation! 📚✏️
+
+=========================================="
