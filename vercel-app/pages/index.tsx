@@ -115,6 +115,13 @@ export default function Home() {
                 <label className="block text-sm font-medium text-gray-700 mb-2">Quick Presets</label>
                 <div className="space-y-2">
                   <button
+                    onClick={() => setPageRange({ start: 1, end: 1 })}
+                    disabled={isGenerating}
+                    className="w-full px-3 py-2 bg-yellow-50 hover:bg-yellow-100 text-yellow-700 rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    Test (1 Page)
+                  </button>
+                  <button
                     onClick={() => setPageRange({ start: 1, end: 5 })}
                     disabled={isGenerating}
                     className="w-full px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
